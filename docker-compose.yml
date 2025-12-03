@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  25RP20388-web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - 25RP20388-db
+    container_name: 25RP20388-web
+
+  25RP20388-db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: 25RP20388_shareride_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    container_name: 25RP20388-db
+
+  25RP20388-pma:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: 25RP20388-db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    depends_on:
+      - 25RP20388-db
+    container_name: 25RP20388-pma
+
+volumes:
+  db_data:
